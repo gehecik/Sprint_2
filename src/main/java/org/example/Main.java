@@ -14,8 +14,8 @@ public class Main {
         Food[] el = {meat, redApple, greenApple};
         var cart = new ShoppingCart(el);
 
-        System.out.println("Общая сумма товаров без скидки: " + cart.getTotalPrice());
-        System.out.println("Общая сумма товаров со скидкой: " + cart.getTotalPriceWithDiscount());
-        System.out.println("Сумма всех вегетарианских продуктов без скидки: " + cart.getTotalPriceVegetarian());
+        System.out.printf("Общая сумма товаров без скидки: %.1f\n", cart.getTotalPrice());
+        System.out.printf("Общая сумма товаров со скидкой: %.1f\n", cart.getTotalPriceWithDiscount());
+        System.out.printf("Сумма всех вегетарианских продуктов без скидки: %.1f\n", cart.getTotalPriceVegetarian());
     }
 }
