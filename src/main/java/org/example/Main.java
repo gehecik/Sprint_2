@@ -1,17 +1,21 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import model.Food;
+import model.Meat;
+import model.Apple;
+import model.constants.Colour;
+import model.service.ShoppingCart;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        var meat = new Meat(5, 100);
+        var redApple = new Apple(10, 50, Colour.COLOUR_RED);
+        var greenApple = new Apple(8, 60, Colour.COLOUR_GREEN);
+        Food[] el = {meat, redApple, greenApple};
+        var cart = new ShoppingCart(el);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        System.out.printf("Общая сумма товаров без скидки: %.1f\n", cart.getTotalPrice());
+        System.out.printf("Общая сумма товаров со скидкой: %.1f\n", cart.getTotalPriceWithDiscount());
+        System.out.printf("Сумма всех вегетарианских продуктов без скидки: %.1f\n", cart.getTotalPriceVegetarian());
     }
 }
